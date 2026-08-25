@@ -20,13 +20,21 @@
     border-bottom: 1px solid var(--border-color);
   }
 
+  // ─── CONTAINER ────────────────────────────────────────
+  // Three-zone flex: [logo] [links] [actions]
+  // Logo & actions never shrink; links absorb all flex pressure.
   &__container {
     @include container;
-    @include flex-between;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
   }
 
+  // ─── LOGO (zone 1 – left) ────────────────────────────
   &__logo {
-    font-size: 1.1rem;
+    flex-shrink: 0;
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
     font-weight: 600;
     color: var(--text-primary);
     letter-spacing: 0.5px;
@@ -46,11 +54,17 @@
     margin: 0 2px;
   }
 
+  // ─── NAV LINKS (zone 2 – center) ─────────────────────
   &__links {
+    flex: 1;
     display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 4px;
+    min-width: 0;
+    overflow: hidden;
 
-    @include responsive(md) {
+    @include responsive(lg) {
       display: none;
     }
   }
@@ -61,9 +75,11 @@
     color: var(--text-muted);
     transition: color $transition-fast;
     position: relative;
-    padding: 6px 12px;
+    padding: 6px 10px;
     border-radius: $radius-sm;
     letter-spacing: 0.01em;
+    white-space: nowrap;
+    flex-shrink: 0;
 
     &:hover {
       color: var(--text-primary);
@@ -76,8 +92,8 @@
         content: '';
         position: absolute;
         bottom: 0px;
-        left: 12px;
-        right: 12px;
+        left: 10px;
+        right: 10px;
         height: 1.5px;
         background: var(--accent-primary);
         border-radius: 1px;
@@ -85,8 +101,11 @@
     }
   }
 
-  // Right-side actions (theme toggle + resume)
+  // ─── ACTIONS (zone 3 – right) ────────────────────────
+  // Theme toggle + Resume – always visible on desktop + tablet.
+  // Hidden on mobile (hamburger provides these instead).
   &__actions {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -121,6 +140,7 @@
     font-weight: 500;
     letter-spacing: 0.01em;
     transition: all $transition-fast;
+    white-space: nowrap;
 
     &:hover {
       border-color: var(--accent-primary);
@@ -129,6 +149,7 @@
     }
   }
 
+  // ─── HAMBURGER (mobile only) ──────────────────────────
   &__hamburger {
     display: none;
     color: var(--text-primary);
@@ -147,12 +168,14 @@
     }
   }
 
-  // Mobile menu
+  // ─── MOBILE MENU ─────────────────────────────────────
   &__mobile {
     position: fixed;
     inset: 0;
     top: $navbar-height;
     background: color-mix(in srgb, var(--bg-primary) 95%, transparent);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     z-index: 999;
     overflow: hidden;
   }

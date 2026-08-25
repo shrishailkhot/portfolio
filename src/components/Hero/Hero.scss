@@ -50,7 +50,7 @@
     z-index: 1;
     min-height: 100vh;
     justify-content: center;
-    padding-top: calc(#{$navbar-height} + 32px);
+    padding-top: $navbar-height;
   }
 
   &__layout {
