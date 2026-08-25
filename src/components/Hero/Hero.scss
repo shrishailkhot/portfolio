@@ -4,7 +4,7 @@
 .hero {
   min-height: 100vh;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   position: relative;
   overflow: hidden;
 
@@ -48,9 +48,8 @@
   &__container {
     position: relative;
     z-index: 1;
-    min-height: 100vh;
-    justify-content: center;
-    padding-top: $navbar-height;
+    padding-top: calc(#{$navbar-height} + 48px);
+    padding-bottom: 80px;
   }
 
   &__layout {
@@ -392,8 +391,8 @@
 @include responsive(md) {
   .hero {
     &__container {
-      justify-content: flex-start;
-      padding-top: calc($navbar-height + 40px);
+      padding-top: calc($navbar-height + 32px);
+      padding-bottom: 60px;
     }
 
     &__name {
