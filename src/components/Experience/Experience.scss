@@ -1,0 +1,143 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.experience {
+  &__header { margin-bottom: 48px; }
+
+  &__label {
+    @include section-label;
+    display: block;
+  }
+
+  &__title { @include section-title; }
+
+  &__timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  &__line {
+    position: absolute;
+    left: 5px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent-primary), var(--border-color));
+
+    @include responsive(md) { left: 4px; }
+  }
+
+  &__item {
+    position: relative;
+    margin-bottom: 24px;
+
+    &:last-child { margin-bottom: 0; }
+  }
+
+  &__marker {
+    position: absolute;
+    left: -32px;
+    top: 24px;
+    z-index: 1;
+
+    @include responsive(md) { left: -28px; }
+  }
+
+  &__dot {
+    width: 11px;
+    height: 11px;
+    border-radius: $radius-full;
+    background: var(--bg-primary);
+    border: 2px solid var(--accent-primary);
+    transition: all $transition-normal;
+
+    .experience__item:hover & {
+      background: var(--accent-primary);
+      box-shadow: 0 0 12px color-mix(in srgb, var(--accent-primary) 40%, transparent);
+    }
+  }
+
+  &__card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: $radius-md;
+    padding: 24px;
+    transition: all $transition-normal;
+
+    &:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent-primary) 20%, var(--border-color));
+    }
+  }
+
+  &__card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  &__period {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    @include font-mono;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+
+  &__role {
+    font-size: 1.15rem;
+    font-weight: 650;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+    letter-spacing: -0.01em;
+  }
+
+  &__company {
+    font-size: 0.92rem;
+    color: var(--accent-secondary);
+    font-weight: 500;
+  }
+
+  &__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__list-item {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    padding-left: 14px;
+    position: relative;
+    font-weight: 400;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 4px;
+      height: 4px;
+      border-radius: $radius-full;
+      background: var(--accent-primary);
+      opacity: 0.6;
+    }
+  }
+}

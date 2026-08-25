@@ -1,0 +1,198 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+// ─── THEME TOKENS ───────────────────────────────────────
+// Dark theme (default)
+:root {
+  --bg-primary: #050508;
+  --bg-secondary: #0c0c12;
+  --bg-tertiary: #111118;
+  --bg-card: rgba(255, 255, 255, 0.02);
+  --bg-card-hover: rgba(255, 255, 255, 0.045);
+
+  --text-primary: #ececf1;
+  --text-secondary: #7a7a8e;
+  --text-muted: #4a4a5e;
+
+  --accent-primary: #6366f1;
+  --accent-secondary: #a5b4fc;
+  --accent-tertiary: #818cf8;
+  --accent-glow: rgba(99, 102, 241, 0.12);
+  --accent-gradient: linear-gradient(135deg, #6366f1, #a5b4fc);
+
+  --border-color: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(99, 102, 241, 0.3);
+
+  --shadow-card-hover: 0 8px 40px rgba(99, 102, 241, 0.08);
+  --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.5);
+
+  // Hero-specific
+  --hero-orb-1: rgba(99, 102, 241, 0.12);
+  --hero-orb-2: rgba(165, 180, 252, 0.06);
+  --hero-orb-3: rgba(99, 102, 241, 0.05);
+
+  // Terminal
+  --terminal-bg: #0c0c12;
+  --terminal-bar-bg: rgba(255, 255, 255, 0.015);
+  --terminal-prompt: #6366f1;
+  --terminal-cmd: #ececf1;
+  --terminal-output: #7a7a8e;
+  --terminal-key: #a5b4fc;
+  --terminal-string: #86efac;
+  --terminal-cursor: #6366f1;
+
+  // Grid
+  --grid-line: rgba(255, 255, 255, 0.02);
+  --grid-mask: radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 70%);
+
+  // Status dot
+  --status-green: #22c55e;
+  --status-green-glow: rgba(34, 197, 94, 0.5);
+
+  // Scrollbar
+  --scrollbar-thumb: rgba(255, 255, 255, 0.08);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.15);
+
+  // Selection
+  --selection-bg: rgba(99, 102, 241, 0.3);
+}
+
+// Light theme
+.theme-light {
+  --bg-primary: #fafafa;
+  --bg-secondary: #f0f0f3;
+  --bg-tertiary: #e8e8ec;
+  --bg-card: rgba(0, 0, 0, 0.02);
+  --bg-card-hover: rgba(0, 0, 0, 0.04);
+
+  --text-primary: #111118;
+  --text-secondary: #555566;
+  --text-muted: #888899;
+
+  --accent-primary: #5558e8;
+  --accent-secondary: #7c7ff5;
+  --accent-tertiary: #6b6ef0;
+  --accent-glow: rgba(85, 88, 232, 0.08);
+  --accent-gradient: linear-gradient(135deg, #5558e8, #7c7ff5);
+
+  --border-color: rgba(0, 0, 0, 0.07);
+  --border-hover: rgba(85, 88, 232, 0.25);
+
+  --shadow-card-hover: 0 8px 40px rgba(85, 88, 232, 0.06);
+  --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.08);
+
+  --hero-orb-1: rgba(85, 88, 232, 0.08);
+  --hero-orb-2: rgba(124, 127, 245, 0.05);
+  --hero-orb-3: rgba(85, 88, 232, 0.04);
+
+  --terminal-bg: #f0f0f3;
+  --terminal-bar-bg: rgba(0, 0, 0, 0.03);
+  --terminal-prompt: #5558e8;
+  --terminal-cmd: #111118;
+  --terminal-output: #555566;
+  --terminal-key: #5558e8;
+  --terminal-string: #16a34a;
+  --terminal-cursor: #5558e8;
+
+  --grid-line: rgba(0, 0, 0, 0.035);
+  --grid-mask: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(0,0,0,0.06) 20%, transparent 70%);
+
+  --status-green: #16a34a;
+  --status-green-glow: rgba(22, 163, 74, 0.4);
+
+  --scrollbar-thumb: rgba(0, 0, 0, 0.1);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.2);
+
+  --selection-bg: rgba(85, 88, 232, 0.2);
+}
+
+// ─── RESET & BASE ──────────────────────────────────────
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: $navbar-height;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color $transition-fast;
+}
+
+ul, ol { list-style: none; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+img { max-width: 100%; display: block; }
+
+::selection {
+  background: var(--selection-bg);
+  color: #fff;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+  &:hover { background: var(--scrollbar-thumb-hover); }
+}
+
+.section {
+  padding: $section-padding;
+  position: relative;
+
+  @include responsive(md) {
+    padding: 80px 0;
+  }
+}
+
+.container { @include container; }
+
+// ─── GRID BACKGROUND ───────────────────────────────────
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: var(--grid-mask);
+  -webkit-mask-image: var(--grid-mask);
+  transition: background-image 0.4s ease;
+}
+
+// ─── SECTION DIVIDER ───────────────────────────────────
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+}

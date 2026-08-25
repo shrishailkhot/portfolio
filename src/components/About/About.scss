@@ -1,0 +1,74 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.about {
+  &__header { margin-bottom: 48px; }
+
+  &__label {
+    @include section-label;
+    display: block;
+  }
+
+  &__title { @include section-title; }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: start;
+
+    @include responsive(md) {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  &__bio { display: flex; flex-direction: column; }
+
+  &__text {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-weight: 400;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    @include responsive(sm) { grid-template-columns: 1fr; }
+  }
+
+  &__card {
+    padding: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: $radius-md;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all $transition-normal;
+
+    &:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent-primary) 20%, var(--border-color));
+    }
+  }
+
+  &__card-icon {
+    @include flex-center;
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-sm;
+    background: var(--accent-glow);
+    color: var(--accent-primary);
+  }
+
+  &__card-text {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    font-weight: 450;
+  }
+}
